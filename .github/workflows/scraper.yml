@@ -1,0 +1,26 @@
+name: Job Scraper
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install libraries
+        run: |
+          pip install requests beautifulsoup4 gspread oauth2client
+
+      - name: Run script
+        run: python scraper.py
